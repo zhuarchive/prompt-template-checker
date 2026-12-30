@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Free, local prompt template checker for Korean and English. Find missing variables and malformed placeholders.">
+<title>Prompt Template Checker</title>
+<style>
+:root{color-scheme:light;--bg:#f4f6fa;--paper:#fff;--ink:#192238;--muted:#536176;--line:#dce3ed;--accent:#174b98;--green:#17623e;--amber:#875000;--red:#a32b3c;--radius:16px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.55}button,a,textarea{font:inherit}a{color:var(--accent);text-underline-offset:3px}a:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #568de2;outline-offset:3px}button{cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);padding:10px 15px;border-radius:10px;font-weight:650}button:hover{background:#eef3fc}.primary{background:var(--accent);color:#fff;border-color:var(--accent)}.primary:hover{background:#123c7a}header{background:#fff;border-bottom:1px solid var(--line)}.nav{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 24px;flex-wrap:wrap}.brand{font-weight:800;letter-spacing:-.03em}.nav-right{display:flex;align-items:center;gap:14px}.nav-right a{font-size:.9rem}.wrap{max-width:1100px;margin:auto;padding:36px 24px 48px}.eyebrow{font-size:.75rem;font-weight:800;text-transform:uppercase;letter-spacing:.13em;color:var(--accent)}h1{font-size:clamp(1.85rem,4vw,3rem);line-height:1.14;letter-spacing:-.045em;margin:9px 0 12px}p{margin:0 0 12px}.lead{max-width:720px;color:var(--muted);font-size:1.05rem}.tag{display:inline-block;border:1px solid var(--line);border-radius:30px;padding:4px 12px;background:#fff;color:var(--muted);font-size:.8rem;margin:5px 0 20px}.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}.panel{min-width:0;border:1px solid var(--line);border-radius:var(--radius);background:var(--paper);padding:20px;box-shadow:0 3px 12px #19223806}.heading{font-weight:750;font-size:1.05rem;display:block;margin-bottom:6px}.hint{font-size:.86rem;color:var(--muted);min-height:2.7em}code,textarea,.value{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}code{font-size:.92em;background:#eef2f8;border-radius:4px;padding:2px 4px}textarea{width:100%;min-height:210px;resize:vertical;display:block;padding:13px;line-height:1.6;color:var(--ink);background:#f9fafc;border:1px solid #cbd5e3;border-radius:10px;font-size:14px;tab-size:2}.actions{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin:18px 0 28px}.actions .primary{min-width:150px}.actions .right{margin-left:auto;color:var(--muted);font-size:.85rem}h2{font-size:1.25rem;letter-spacing:-.02em;margin:0 0 12px}.summary{padding:13px 16px;border-radius:10px;background:#e9f0fc;color:#20477d;margin-bottom:12px;font-weight:650;overflow-wrap:anywhere}.summary.good{background:#e8f4ed;color:var(--green)}.summary.warn{background:#fff3d9;color:var(--amber)}.summary.bad{background:#fbecee;color:var(--red)}.results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.result{border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0;background:#fff}.result h3{font-size:.93rem;margin:0;color:var(--muted)}.count{font-size:2rem;line-height:1.4;font-weight:800;font-variant-numeric:tabular-nums}.missing .count,.invalid .count{color:var(--red)}.unused .count{color:var(--amber)}.result ul{list-style:none;margin:0;padding:0;display:grid;gap:5px}.value{font-size:.87rem;background:#f3f5f9;border-radius:6px;padding:5px 8px;overflow-wrap:anywhere;white-space:pre-wrap}.empty{font-size:.86rem;color:var(--muted)}.details{margin-top:20px}.details summary{cursor:pointer;font-weight:700}.details p{color:var(--muted);font-size:.92rem;margin-top:12px}footer{margin-top:26px;padding-top:18px;border-top:1px solid var(--line);font-size:.86rem;color:var(--muted);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}[hidden]{display:none!important}@media(max-width:680px){.grid,.results{grid-template-columns:1fr}.wrap{padding:25px 16px 35px}.nav{padding:12px 16px}.panel{padding:16px}.hint{min-height:0}.actions .right{width:100%;margin-left:0}textarea{min-height:165px}}
+</style>
+</head>
+<body>
+<header><nav class="nav" aria-label="Navigation"><span class="brand">{ } &nbsp;Prompt Template Checker</span><div class="nav-right"><a href="https://github.com/zhuarchive/prompt-template-checker" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a><button id="lang" type="button" lang="en">English</button></div></nav></header>
+<main class="wrap">
+<div class="eyebrow" data-i="eyebrow">오픈소스 · 프롬프트 개발 도구</div>
+<h1 data-i="title">프롬프트 템플릿 검사기</h1>
+<p class="lead" data-i="intro">AI 프롬프트의 누락된 변수, 사용되지 않은 입력, 잘못된 중괄호 문법을 실행 전에 확인하세요.</p>
+<span class="tag" data-i="privacy">브라우저 내 처리 · API 키 불필요</span>
+<div class="grid">
+<section class="panel"><label for="template" class="heading" data-i="template">1. 프롬프트 템플릿</label><p class="hint" id="template-hint" data-i="templateHint">변수는 이중 중괄호로 감싸세요. 예: {{name}}, {{이름}}</p><textarea id="template" aria-describedby="template-hint" spellcheck="false"></textarea></section>
+<section class="panel"><label for="variables" class="heading" data-i="variables">2. 입력 변수 (JSON)</label><p class="hint" id="variables-hint" data-i="variablesHint">변수 이름과 값을 JSON 객체 형식으로 입력하세요.</p><textarea id="variables" aria-describedby="variables-hint" spellcheck="false"></textarea></section>
+</div>
+<div class="actions"><button id="run" class="primary" type="button" data-i="run">템플릿 검사</button><button id="sample" type="button" data-i="sample">예제 불러오기</button><button id="clear" type="button" data-i="clear">초기화</button><span class="right" data-i="shortcut">Ctrl / ⌘ + Enter로 검사</span></div>
+<section aria-labelledby="result-heading"><h2 id="result-heading" data-i="result">검사 결과</h2><p id="summary" class="summary" role="status" aria-live="polite"></p>
+<div id="results" class="results" hidden>
+<div class="result missing"><h3 data-i="missing">누락된 변수</h3><div class="count" id="missing-count"></div><ul id="missing-list"></ul></div>
+<div class="result unused"><h3 data-i="unused">사용되지 않은 변수</h3><div class="count" id="unused-count"></div><ul id="unused-list"></ul></div>
+<div class="result invalid"><h3 data-i="invalid">잘못된 문법</h3><div class="count" id="invalid-count"></div><ul id="invalid-list"></ul></div>
+</div></section>
+<details class="panel details"><summary data-i="help">검사 규칙 및 제한 사항</summary><p data-i="rules">변수는 {{name}} 또는 {{이름}}처럼 작성합니다. 변수 이름은 밑줄 또는 유니코드 식별자 문자로 시작할 수 있으며, 이후에는 숫자도 사용할 수 있습니다. 이 도구는 변수 이름과 이중 중괄호 문법만 검사하며 AI 응답 품질이나 보안을 검증하지 않습니다. 전체 Jinja 문법은 지원하지 않습니다.</p><p data-i="local">입력 내용은 이 페이지의 브라우저에서 처리되며 외부 API나 서버로 전송하지 않습니다. 새로고침하면 입력 내용이 초기화됩니다.</p></details>
+<footer><span data-i="footer">오픈소스 프로젝트 · MIT 라이선스 · 초기 웹 버전</span><a href="https://github.com/zhuarchive/prompt-template-checker/issues" target="_blank" rel="noopener noreferrer" data-i="issues">오류 제보 및 기능 제안 ↗</a></footer>
+</main>
+<script>
+'use strict';
+const dict={
+ko:{eyebrow:'오픈소스 · 프롬프트 개발 도구',title:'프롬프트 템플릿 검사기',intro:'AI 프롬프트의 누락된 변수, 사용되지 않은 입력, 잘못된 중괄호 문법을 실행 전에 확인하세요.',privacy:'브라우저 내 처리 · API 키 불필요',template:'1. 프롬프트 템플릿',templateHint:'변수는 이중 중괄호로 감싸세요. 예: {{name}}, {{이름}}',variables:'2. 입력 변수 (JSON)',variablesHint:'변수 이름과 값을 JSON 객체 형식으로 입력하세요.',run:'템플릿 검사',sample:'예제 불러오기',clear:'초기화',shortcut:'Ctrl / ⌘ + Enter로 검사',result:'검사 결과',missing:'누락된 변수',unused:'사용되지 않은 변수',invalid:'잘못된 문법',help:'검사 규칙 및 제한 사항',rules:'변수는 {{name}} 또는 {{이름}}처럼 작성합니다. 변수 이름은 밑줄 또는 유니코드 식별자 문자로 시작할 수 있으며, 이후에는 숫자도 사용할 수 있습니다. 이 도구는 변수 이름과 이중 중괄호 문법만 검사하며 AI 응답 품질이나 보안을 검증하지 않습니다. 전체 Jinja 문법은 지원하지 않습니다.',local:'입력 내용은 이 페이지의 브라우저에서 처리되며 외부 API나 서버로 전송하지 않습니다. 새로고침하면 입력 내용이 초기화됩니다.',footer:'오픈소스 프로젝트 · MIT 라이선스 · 초기 웹 버전',issues:'오류 제보 및 기능 제안 ↗',ready:'입력을 작성한 뒤 템플릿 검사를 눌러 주세요.',stale:'입력이 변경되었습니다. 다시 검사해 주세요.',good:'검사 완료: 누락된 변수나 문법 오류가 없습니다.',warn:'검사 완료: 사용되지 않은 변수를 확인하세요.',bad:'검사 완료: 누락된 변수 또는 문법 오류를 수정하세요.',jsonError:'입력 변수는 올바른 JSON 형식이어야 합니다.',objectError:'입력 변수는 JSON 객체여야 합니다. 예: {"name":"Kim"}',none:'없음',braces:'닫히지 않았거나 중첩된 이중 중괄호'},
+en:{eyebrow:'Open source · Prompt developer tools',title:'Prompt Template Checker',intro:'Find missing variables, unused inputs, and malformed placeholders before using your AI prompt.',privacy:'Runs locally in your browser · No API key',template:'1. Prompt template',templateHint:'Wrap variables in double braces, e.g. {{name}} or {{이름}}.',variables:'2. Input variables (JSON)',variablesHint:'Enter variable names and values as a JSON object.',run:'Check template',sample:'Load example',clear:'Clear',shortcut:'Ctrl / ⌘ + Enter to check',result:'Validation results',missing:'Missing variables',unused:'Unused variables',invalid:'Invalid syntax',help:'Rules and limitations',rules:'Write placeholders as {{name}} or {{이름}}. Names can start with an underscore or a Unicode identifier-start character, followed by identifier characters including digits. This tool only checks variable names and double-brace syntax; it does not evaluate AI output quality or security. Full Jinja syntax is not supported.',local:'Inputs are processed in this browser and are not sent to external APIs or servers. Reloading resets the inputs.',footer:'Open source · MIT license · Early web version',issues:'Report bugs or suggest features ↗',ready:'Enter a template and variables, then run the checker.',stale:'Inputs changed. Run the checker again.',good:'Check complete: no missing variables or syntax errors.',warn:'Check complete: review the unused variables.',bad:'Check complete: fix missing variables or syntax errors.',jsonError:'Input variables must be valid JSON.',objectError:'Input variables must be a JSON object, e.g. {"name":"Kim"}.',none:'None',braces:'Unmatched or nested double braces'}
+};
+let lang='ko', state={kind:'ready'};
+const el=id=>document.getElementById(id), template=el('template'), variables=el('variables');
+const tokenPattern=/(?<!\{)\{\{([^{}]*)\}\}(?!\})/gu;
+const identifier=/^[\p{XID_Start}_][\p{XID_Continue}]*$/u;
+function checkTemplate(text, vars){
+  const required=new Set(), invalid=[];
+  for(const match of text.matchAll(tokenPattern)){
+    const name=match[1].trim();
+    if(identifier.test(name))required.add(name);else invalid.push({text:match[0]});
+  }
+  const remaining=text.replace(tokenPattern,'');
+  if(remaining.includes('{{')||remaining.includes('}}'))invalid.push({braces:true});
+  const keys=Object.keys(vars), keySet=new Set(keys);
+  return {missing:[...required].filter(x=>!keySet.has(x)).sort(),unused:keys.filter(x=>!required.has(x)).sort(),invalid};
+}
+function render(){
+  const t=dict[lang];
+  const result=state.result;
+  el('results').hidden=!result;
+  const summary=el('summary');
+  summary.textContent=t[state.kind];
+  summary.className='summary'+(['good','warn','bad'].includes(state.kind)?' '+state.kind:['jsonError','objectError'].includes(state.kind)?' bad':'');
+  if(!result)return;
+  for(const key of ['missing','unused','invalid']){
+    const arr=result[key];el(key+'-count').textContent=arr.length;
+    const list=el(key+'-list');list.replaceChildren();
+    if(!arr.length){const li=document.createElement('li');li.className='empty';li.textContent=t.none;list.append(li);continue;}
+    for(const item of arr){const li=document.createElement('li');li.className='value';li.textContent=typeof item==='string'?item:item.braces?t.braces:item.text;list.append(li);}
+  }
+}
+function run(){
+  let vars;
+  try{vars=JSON.parse(variables.value);}catch(e){state={kind:'jsonError'};variables.setAttribute('aria-invalid','true');render();return;}
+  if(vars===null||typeof vars!=='object'||Array.isArray(vars)){state={kind:'objectError'};variables.setAttribute('aria-invalid','true');render();return;}
+  variables.removeAttribute('aria-invalid');
+  const result=checkTemplate(template.value,vars);
+  state={kind:result.missing.length||result.invalid.length?'bad':result.unused.length?'warn':'good',result};render();
+}
+function sample(){
+  if(lang==='ko'){template.value='안녕하세요, {{이름}}님!\n{{주제}}에 대해 {{언어}}로 설명해 주세요.';variables.value=JSON.stringify({'이름':'김민수','주제':'인공지능','분량':'짧게'},null,2);}
+  else{template.value='Hello, {{name}}!\nExplain {{topic}} in {{language}}.';variables.value=JSON.stringify({name:'Alex',topic:'AI',length:'short'},null,2);}
+  run();
+}
+function setLanguage(){
+  document.documentElement.lang=lang;
+  document.querySelectorAll('[data-i]').forEach(node=>node.textContent=dict[lang][node.dataset.i]);
+  el('lang').textContent=lang==='ko'?'English':'한국어';el('lang').lang=lang==='ko'?'en':'ko';render();
+}
+el('run').addEventListener('click',run);el('sample').addEventListener('click',sample);
+el('clear').addEventListener('click',()=>{template.value='';variables.value='{}';variables.removeAttribute('aria-invalid');state={kind:'ready'};render();template.focus();});
+el('lang').addEventListener('click',()=>{lang=lang==='ko'?'en':'ko';setLanguage();});
+for(const input of [template,variables])input.addEventListener('input',()=>{variables.removeAttribute('aria-invalid');state={kind:'stale'};render();});
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();run();}});
+setLanguage();sample();
+</script>
+</body>
+</html>
